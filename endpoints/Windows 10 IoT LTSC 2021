@@ -1,0 +1,79 @@
+# Windows 10 IoT Enterprise LTSC 2021 (HDD Device)
+
+## Device Overview
+- Model: HP 15‑ay041wm (HDD device)
+- CPU: Intel i3‑6100U
+- RAM: 8GB DDR3
+- Storage: SATA HDD + SATA SSD (dual‑drive)
+- OS: Windows 10 IoT Enterprise LTSC 2021
+- Boot Mode: Multi‑boot (GRUB2)
+- Role: Stable Windows endpoint
+
+## Role in Homelab
+- Stable Windows endpoint for HDD
+- WireGuard client
+- Wazuh agent endpoint
+- Kali VM host (lightweight)
+- Hardening practice
+- Bootloader + partition mapping
+
+---
+
+# Security Configuration
+
+## Hardening
+- Service minimization
+- Firewall tightened
+- Telemetry disabled
+- SmartScreen enabled
+- Local account lockdown
+
+## Antivirus Strategy
+- Microsoft Defender
+- Cloud protection enabled
+- Weekly scans
+
+## TLS & Protocol Hardening
+- TLS 1.2/1.3 enabled
+- Legacy protocols disabled
+
+---
+
+# Networking
+
+## VPN Configuration
+- WireGuard: Supported
+- SoftEther: Optional
+- OpenVPN: Optional
+
+## DNS Filtering
+- Cloudflare Family (1.1.1.3)
+- Quad9 (9.9.9.9)
+- DoH enabled
+
+---
+
+# Virtualization
+- Kali VM (lightweight)
+- Limited by HDD performance
+
+---
+
+# Known Issues
+- HDD bottleneck
+- Limited CPU for heavy workloads
+- No NVMe support
+
+---
+
+# Future Plans
+- Continue as stable HDD endpoint
+- Wazuh agent monitoring
+- WireGuard client testing
+- Kali VM testing
+
+---
+
+# Changelog
+### 2026‑02‑21
+- Initial documentation created
