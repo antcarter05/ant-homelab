@@ -1,103 +1,153 @@
 # Windows 7 Endpoint Documentation
 
 ## Device Overview
-- Model: HP Notebook
-- CPU: Intel i3-6100U
-- RAM: 8GB
-- Storage: SATA SSD + HDD
-- OS: Windows 7 Ultimate SP1
-
-## Role in Homelab
-- Legacy endpoint
-- Wazuh agent target
-- VPN testing (SoftEther/OpenVPN)
-- Hardening practice
-- Bootloader + partition mapping
-
-## Hardening Completed
-- Service minimization
-- Firewall tightened
-- Telemetry disabled
-- Browser isolation
-- AppLocker/SRP (where supported)
-- Local account lockdown
-
-## Networking
-- No WireGuard support
-- SoftEther/OpenVPN supported
-- DNS filtering tests
-
-## Limitations
-- No NVMe
-- No WireGuard
-- No virtualization
-- Weak CPU for heavy workloads
-
-## System Specifications
-- CPU: Intel i3-6100U (2 cores / 4 threads)
+- Model: Intel i3‑6100U laptop
+- CPU: Intel i3‑6100U (2 cores / 4 threads)
 - RAM: 8GB DDR3
 - Storage: SATA SSD (primary), SATA HDD (secondary)
-- GPU: Integrated Intel HD Graphics 520
-- BIOS/UEFI: Legacy/UEFI hybrid
-- Boot Mode: Multi-boot (Windows 7 / LTSC / Debian)
+- GPU: Intel HD Graphics 520
+- Boot Mode: Multi‑boot (Windows 7 / LTSC / Debian)
+- BIOS/UEFI: Hybrid
 
-## Installed Security Tools
-- Windows Firewall (hardened)
-- Microsoft Security Essentials (legacy)
-- SoftEther VPN Client
-- Wazuh Agent
-- Browser isolation extensions
+## Role in Homelab
+- Legacy OS compatibility testing
+- VPN client testing (SoftEther/OpenVPN)
+- Wazuh agent endpoint
+- Browser isolation testing
+- Hardening practice
+- Bootloader + partition mapping
+- Network behavior testing
 
-- ## Firewall Configuration
+---
+
+# Security Configuration
+
+## Antivirus Strategy
+- Real‑time protection: Microsoft Security Essentials (MSE)
+- Signature updates: Enabled
+- Scheduled scans: Weekly
+- On‑demand scanners:
+  - **Kaspersky Virus Removal Tool (KVRT)**
+  - **ESET Online Scanner**
+- Rationale: Lightweight, stable, compatible with legacy OS
+
+## TLS & Protocol Hardening
+- TLS 1.2 enabled system‑wide
+- SSL 2.0/3.0 disabled
+- TLS 1.0/1.1 disabled where supported
+- Weak cipher suites removed
+- Internet Explorer legacy components disabled
+
+## Network Protocol Hardening
+- SMBv1 disabled
+- SMB signing enforced (where supported)
+- NetBIOS disabled
+- LLMNR disabled
+- IPv6 left enabled (for compatibility)
+
+## Removable Media Hardening
+- Autorun disabled
+- AutoPlay disabled
+- USB device installation restricted
+- Legacy driver installation blocked
+
+## User Account Configuration
+- Daily use account: Standard user
+- Admin account: Separate, password‑protected
+- UAC: Enabled (max level)
+- Password policy: Strong, non‑dictionary
+
+## Windows Update Strategy
+- Windows Update service: Enabled
+- Monthly rollups installed up to EOL
+- ESU updates applied (by design)
+- No third‑party update hacks used
+
+---
+
+# Browser & Network Configuration
+
+## Browser Modernization
+- Primary browser: Supermium (Chromium fork)
+- Java/Flash/Silverlight removed
+- Modern TLS support verified
+- No saved passwords
+- No insecure extensions
+
+## DNS Filtering
+- Primary DNS: Cloudflare DNS (1.1.1.1)
+- Secondary DNS: Cloudflare DNS (1.0.0.1)
+- DNS over HTTPS: Browser‑level
+
+## VPN Configuration
+- WireGuard: **Not supported**
+- SoftEther VPN Client: Installed
+- OpenVPN: Available as fallback
+
+---
+
+# Hardening Details
+
+## Service Hardening
+Disabled or set to manual:
+- Remote Registry
+- SSDP Discovery
+- UPnP Device Host
+- Windows Error Reporting
+- Remote Assistance
+- Tablet PC Input Service
+- Offline Files
+- Windows Search
+- Bluetooth Support (if unused)
+
+## Firewall Configuration
 - Inbound: Block all except:
-  - RDP (local subnet only)
   - SoftEther VPN
   - ICMP (local subnet only)
 - Outbound: Allow all (default)
 - Logging: Enabled
 
-## Browser Isolation
-- Firefox ESR with hardened profile
-- uBlock Origin
-- HTTPS Everywhere
-- JavaScript disabled by default
-- No saved passwords
-- No extensions outside security tools
+---
 
+# Bootloader & Partition Layout
 
-## Bootloader & Partition Layout
-- Bootloader: GRUB2 (Debian-controlled)
-- Windows 7 partition: NTFS, primary
-- LTSC partition: NTFS, primary
+## Partition Layout
+- Windows 7: NTFS (primary)
+- Windows LTSC: NTFS (primary)
 - Debian root: ext4
 - Debian EFI: FAT32
 - Shared data partition: NTFS
-- Verified clean boot entries
 
-## Known Issues & Limitations
+## Bootloader
+- GRUB2 (Debian‑controlled)
+- Verified clean boot entries
+- No orphaned Windows loaders
+
+---
+
+# Known Issues & Limitations
 - No WireGuard support
 - No NVMe support
-- Limited CPU for virtualization
-- Limited RAM for heavy workloads
-- Legacy OS with limited modern security features
+- No virtualization capability
+- Limited CPU for heavy workloads
+- Legacy OS with reduced modern security features
 
-## Homelab Role (Expanded)
-- Legacy OS security testing
-- VPN client testing (SoftEther/OpenVPN)
-- Wazuh agent endpoint
-- Hardening practice
-- Bootloader and multi-OS testing
-- Network behavior testing
+---
 
-## Future Plans
+# Future Plans
 - Retain as legacy endpoint for testing
 - Continue using as Wazuh agent
-- Use for VPN compatibility testing
+- Continue VPN compatibility testing
 - Document differences between Win7 and modern OS behavior
 
-## Changelog
-### 2026-02-21
+---
+
+# Changelog
+### 2026‑02‑21
 - Initial documentation created
 - Hardening summary added
 - Bootloader layout documented
 - VPN configuration added
+- KVRT + ESET added to on‑demand scanners
+
+
