@@ -1,0 +1,87 @@
+# Windows 11 IoT Enterprise LTSC 2024 (SSD Device)
+
+## Device Overview
+- Model: HP laptop (SSD device)
+- CPU: Intel N4100
+- RAM: 8GB
+- Storage: Kingston TY2964 SSD
+- OS: Windows 11 IoT Enterprise LTSC 2024
+- Boot Mode: Single‑boot (UEFI)
+- Role: Modern endpoint
+
+## Role in Homelab
+- Modern Windows endpoint
+- WireGuard client
+- Wazuh agent endpoint
+- Browser isolation testing
+- Phone Link integration
+- Bluetooth HFP testing
+- UWP/Store core testing
+- WebView2 application testing
+
+---
+
+# Security Configuration
+
+## Hardening
+- Service minimization
+- Firewall tightened
+- SmartScreen enabled
+- Exploit Protection enabled
+- Credential Guard enabled
+- Local account lockdown
+
+## Antivirus Strategy
+- Microsoft Defender (built‑in)
+- Cloud protection enabled
+- Weekly scans
+
+## TLS & Protocol Hardening
+- TLS 1.2/1.3 enabled
+- Legacy protocols disabled
+- Weak cipher suites removed
+
+---
+
+# Networking
+
+## VPN Configuration
+- WireGuard: Supported
+- SoftEther: Optional
+- OpenVPN: Optional
+
+## DNS Filtering
+- Cloudflare Family (1.1.1.1)
+- Quad9 (9.9.9.9)
+- DoH enabled
+
+---
+
+# Features
+- Phone Link (Android integration)
+- Bluetooth HFP support
+- UWP/Store core components
+- WebView2 runtime
+- Modern TLS stack
+- Modern driver support
+
+---
+
+# Known Issues
+- Limited CPU for heavy workloads
+- No virtualization capability
+- No NVMe support on this hardware
+
+---
+
+# Future Plans
+- Continue as modern endpoint
+- Wazuh agent monitoring
+- WireGuard client testing
+- Browser isolation testing
+
+---
+
+# Changelog
+### 2026‑02‑21
+- Initial documentation created
