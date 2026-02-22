@@ -79,6 +79,20 @@
 - Continue Wazuh agent monitoring
 - Continue WireGuard client testing
 
+- ## Expanded Future Plans
+- Continue Wazuh agent monitoring
+- Continue WireGuard client testing
+- Improve firewall rules
+- Add more detailed hardening
+- Add performance benchmarks
+- Add screenshots to OneNote
+- Add troubleshooting logs to OneNote
+- Document update behavior
+- Document driver behavior
+- Document browser behavior
+- Document network behavior
+
+
 ---
 
 # Changelog
