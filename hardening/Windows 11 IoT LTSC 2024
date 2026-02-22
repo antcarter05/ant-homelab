@@ -1,0 +1,72 @@
+# Windows 11 IoT Enterprise LTSC 2024 Hardening Guide
+
+## Overview
+Most modern Windows OS with long‑term support.
+
+---
+
+## 1. Disable Unnecessary Services
+- Xbox services
+- Retail Demo
+- Print Spooler (if unused)
+- Remote Assistance
+
+---
+
+## 2. Firewall Configuration
+- Block all inbound
+- Allow WireGuard (optional)
+- Allow Wazuh agent outbound
+
+---
+
+## 3. Account Security
+- Disable Guest
+- Enforce password policy
+- Enable Credential Guard
+- Enable Smart App Control
+
+---
+
+## 4. Browser Hardening
+- Edge hardened mode
+- SmartScreen enabled
+- Disable insecure TLS versions
+
+---
+
+## 5. Update Strategy
+- Monthly cumulative updates
+- Manual driver updates only
+
+---
+
+## 6. Network Hardening
+- Disable LLMNR
+- Disable NetBIOS
+- Disable WPAD
+- Disable SMBv1
+
+---
+
+## 7. Antivirus
+- Microsoft Defender
+- Cloud protection enabled
+- Weekly scans
+
+---
+
+## 8. Logging
+- Enable audit logging
+- Forward logs to Wazuh
+
+---
+
+## 9. Virtualization Notes
+- Not ideal for heavy VMs
+- Use for endpoint testing
+
+---
+
+## 10. Future Plans
+- Continue as modern endpoint
