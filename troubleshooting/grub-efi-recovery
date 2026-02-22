@@ -18,3 +18,52 @@ This playbook covers recovery steps when GRUB breaks, EFI entries disappear, or 
 # 2. Boot Into Live Environment
 Use a Debian Trixie live USB.
 
+sudo -i
+mount /dev/sdXY /mnt        # root partition
+mount /dev/sdXZ /mnt/boot/efi
+for i in /dev /dev/pts /proc /sys; do mount --bind $i /mnt$i; done
+chroot /mnt
+
+---
+
+# 3. Reinstall GRUB
+grub-install /dev/sda(x)
+update-grub
+
+
+---
+
+# 4. Rebuild EFI Entries
+efibootmgr -v
+efibootmgr -c -d /dev/sdX -p 1 -L "Debian" -l '\EFI\debian\grubx64.efi'
+
+---
+
+# 5. Fix Windows Overwrites
+Disable Windows Fast Startup:
+powercfg -h off
+
+
+---
+
+# 6. Validate Partition Layout
+lsblk -f
+blkid
+
+---
+
+# 7. Exit & Reboot
+exit
+reboot
+
+---
+
+# 8. Prevention
+- Disable Fast Startup
+- Keep EFI partition clean
+- Avoid third‑party boot managers
+
+
+
+
+
