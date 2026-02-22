@@ -1,0 +1,20 @@
+# GRUB & EFI Recovery Playbook
+
+## Overview
+This playbook covers recovery steps when GRUB breaks, EFI entries disappear, or Windows overwrites the bootloader.
+
+---
+
+# 1. Symptoms
+- GRUB menu missing
+- Boots straight into Windows
+- “No bootable device”
+- “EFI partition missing”
+- GRUB rescue prompt
+- Wrong OS entries
+
+---
+
+# 2. Boot Into Live Environment
+Use a Debian Trixie live USB.
+
