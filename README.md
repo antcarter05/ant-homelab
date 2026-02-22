@@ -1,5 +1,9 @@
 # Homelab Documentation
-
+![Documentation](https://img.shields.io/badge/Documentation-Complete-blue)
+![Architecture](https://img.shields.io/badge/Architecture-Mermaid%20Diagrams-purple)
+![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux-green)
+![Status](https://img.shields.io/badge/Status-Active-success)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 This repository contains the public-facing documentation for my multi‑OS homelab environment.  
 It includes architecture, OS hardening, networking plans, virtualization layout, and upgrade roadmaps.
 
