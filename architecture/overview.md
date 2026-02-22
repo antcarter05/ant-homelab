@@ -1,34 +1,89 @@
 # Homelab Architecture Overview
 
-## Devices
-- Laptop 1: Windows 7 / LTSC / Debian (Intel i3-6100U)
-- Laptop 2: Windows 10 / Debian (Intel N4120)
-- Mobile: iPhone SE2
-- Router: ISP-provided coax-only gateway
-- Storage: SATA SSD + HDD
+## Physical Devices
 
-## Constraints
-- No NVMe support on laptops
-- Limited CPU/RAM
-- Coax-only apartment (no fiber)
-- No VLAN-capable router yet
-- No dedicated server hardware
+### HDD Device (HP 15‑ay041wm)
+- Windows 7
+- Windows 8.1
+- Windows 10 IoT Enterprise LTSC 2021
+- Windows 11 IoT Enterprise 2024 LTSC (HDD install)
+- Debian 13 (Trixie)
+- Multi‑boot via GRUB2
 
-## Goals
-- Multi-OS environment
-- Endpoint hardening
-- Lightweight virtualization
-- VPN testing
-- Documentation
+### SSD Device (HP N4100)
+- Windows 11 IoT Enterprise LTSC 2024
+- Single‑boot UEFI
+
+---
+
+# Network Architecture
+
+## Current Network
+- ISP: Cox (bulk contract)
+- Medium: Coax‑only
+- Gateway: ISP‑provided
+- No VLANs
+- No router‑level DNS filtering
+- No WireGuard server
+
+## Planned Network
+- Router: TP‑Link ER605
+- VLANs:
+  - VLAN 10: Admin
+  - VLAN 20: Trusted Devices
+  - VLAN 30: IoT
+  - VLAN 40: Guest
+  - VLAN 50: Servers
+  - VLAN 60: VPN
+- WireGuard server (on Debian Trixie or tower)
+- DNS filtering
+- IoT isolation
+
+---
+
+# Virtualization Architecture
+
+## Current (Laptop‑based)
+- pfSense VM (Debian 13 Trixie)
+- Temporary Wazuh server (Debian 13 Trixie)
+- Tiny AI models (Debian 13 Trixie)
+- Kali VM (on Windows 10 IoT LTSC 2021)
+
+## Future (Tower‑based)
+- Wazuh server
+- Prometheus
+- Grafana
+- Windows Server
+- Debian servers
+- pfSense (dedicated)
+- Docker containers
+- AI inference node
+
+---
+
+# Documentation Architecture
+
+## GitHub (Public)
+- OS summaries
+- Hardening guides
+- Networking plans
+- Virtualization layout
 - Upgrade roadmap
 
-## Current Capabilities
-- Windows 7/10/11/LTSC
-- Debian
-- Multi-boot
-- Hardening
-- Partition mapping
-- Bootloader recovery
-- WireGuard (except Win7)
-- SoftEther/OpenVPN (Win7)
+## OneNote (Private)
+- passwords
+- IP addresses
+- firewall rules
+- VPN configs
+- Wazuh keys
+- WireGuard keys
+- logs
+- screenshots
+- sensitive configs
 
+---
+
+# Changelog
+### 2026‑02‑21
+- Initial architecture overview created
+- Updated to reference Debian 13 (Trixie)
