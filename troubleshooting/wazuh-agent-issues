@@ -1,0 +1,51 @@
+# Wazuh Agent Troubleshooting Playbook
+
+## Symptoms
+- Agent not connecting
+- Agent shows “disconnected”
+- Logs not appearing
+- Authentication errors
+
+---
+
+# 1. Check Agent Status
+Linux:
+systemctl status wazuh-agent
+
+Windows:
+- Services → Wazuh Agent
+
+---
+
+# 2. Validate Manager IP
+Check `/var/ossec/etc/ossec.conf`:
+<address>MANAGER_IP</address>
+
+---
+
+# 3. Validate Agent Key
+On manager:
+/var/ossec/bin/manage_agents
+
+On agent:
+/var/ossec/bin/agent-auth -m MANAGER_IP
+
+---
+
+# 4. Check Firewall
+Allow port 1514/udp and 1515/tcp.
+
+---
+
+# 5. Restart Agent
+systemctl restart wazuh-agent
+
+---
+
+# 6. Check Logs
+/var/ossec/logs/ossec.log
+
+---
+
+# 7. Common Fix
+Delete agent entry on manager and re‑register.
