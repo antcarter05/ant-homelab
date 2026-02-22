@@ -6,6 +6,57 @@ It includes architecture, OS hardening, networking plans, virtualization layout,
 Private, sensitive, or operational details are stored in OneNote and are not included here.
 
 ---
+## 🚀 Start Here
+
+Welcome to my multi‑OS homelab documentation.  
+If you're new to this repository, start with these sections:
+
+### 1️⃣ Architecture Overview  
+Understand the big picture of how everything fits together.  
+📂 `/architecture/`
+
+### 2️⃣ Endpoints  
+Documentation for every OS installed across my devices.  
+📂 `/endpoints/`
+
+### 3️⃣ Hardening Guides  
+Security baselines for Windows and Linux.  
+📂 `/hardening/`
+
+### 4️⃣ Networking  
+Current network layout, future VLAN plans, and diagrams.  
+📂 `/networking/`
+
+### 5️⃣ Virtualization  
+VM layout, hypervisor plans, and future tower design.  
+📂 `/virtualization/`
+
+### 6️⃣ Troubleshooting Playbooks  
+Step‑by‑step guides for GRUB, EFI, networking, WireGuard, Wazuh, and more.  
+📂 `/troubleshooting/`
+
+### 7️⃣ Upgrade Roadmap  
+Hardware planning, tower build roadmap, and long‑term goals.  
+📂 `/upgrade-roadmap/`
+
+### 8️⃣ Documentation & Runbooks  
+Operational procedures, update workflows, backups, and key rotation.  
+📂 `/documentation/`
+
+---
+
+## 🧭 Quick Navigation
+
+- **Architecture** → `/architecture/`  
+- **Endpoints** → `/endpoints/`  
+- **Hardening** → `/hardening/`  
+- **Networking** → `/networking/`  
+- **Virtualization** → `/virtualization/`  
+- **Troubleshooting** → `/troubleshooting/`  
+- **Upgrade Roadmap** → `/upgrade-roadmap/`  
+- **Runbooks & Monitoring** → `/documentation/`  
+
+This repo is designed to be a clean, structured, and evolving record of my homelab environment.
 
 ## 📌 Devices
 
