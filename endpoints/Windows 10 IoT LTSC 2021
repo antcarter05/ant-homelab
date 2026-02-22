@@ -15,7 +15,7 @@
 - Wazuh agent endpoint
 - Kali VM host (lightweight)
 - Hardening practice
-- Bootloader + partition mapping
+- Bootloader + partition mapping with Debian 13 Trixie
 
 ---
 
@@ -55,7 +55,7 @@
 
 # Virtualization
 - Kali VM (lightweight)
-- Limited by HDD performance
+- Limited by HDD performance and 8GB RAM
 
 ---
 
@@ -77,3 +77,4 @@
 # Changelog
 ### 2026‑02‑21
 - Initial documentation created
+- Updated to reference Debian 13 (Trixie) in multi‑boot context
