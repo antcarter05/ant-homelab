@@ -1,0 +1,72 @@
+# Windows 10 IoT Enterprise LTSC 2021 Hardening Guide
+
+## Overview
+This is your most stable Windows OS for homelab use.
+
+---
+
+## 1. Disable Unnecessary Services
+- Xbox services
+- Retail Demo
+- Remote Assistance
+- MapsBroker
+- Print Spooler (if unused)
+
+---
+
+## 2. Firewall Configuration
+- Block all inbound
+- Allow WireGuard (optional)
+- Allow Wazuh agent outbound
+
+---
+
+## 3. Account Security
+- Disable Guest
+- Enforce password policy
+- Disable remote UAC bypass
+
+---
+
+## 4. Browser Hardening
+- Edge hardened mode
+- SmartScreen enabled
+- Disable insecure TLS versions
+
+---
+
+## 5. Update Strategy
+- Monthly cumulative updates
+- Manual driver updates only
+
+---
+
+## 6. Network Hardening
+- Disable LLMNR
+- Disable NetBIOS
+- Disable WPAD
+- Disable SMBv1
+
+---
+
+## 7. Antivirus
+- Microsoft Defender
+- Cloud protection enabled
+- Weekly scans
+
+---
+
+## 8. Logging
+- Enable audit logging
+- Forward logs to Wazuh
+
+---
+
+## 9. Virtualization Notes
+- Good for lightweight VMs
+- Use Hyper‑V or VirtualBox
+
+---
+
+## 10. Future Plans
+- Continue as stable endpoint
