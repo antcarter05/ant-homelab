@@ -1,0 +1,22 @@
+# Network Diagram (Mermaid)
+
+```mermaid
+graph TD
+    ISP[ISP Coax Gateway]
+    ER605[Future ER605 Router]
+    Switch[Managed Switch]
+    AP[WiFi AP]
+
+    ISP --> ER605
+    ER605 --> Switch
+    Switch --> AP
+
+    Switch --> VLAN10[Admin VLAN]
+    Switch --> VLAN20[Trusted Devices]
+    Switch --> VLAN30[IoT]
+    Switch --> VLAN40[Guest]
+    Switch --> VLAN50[Servers]
+    Switch --> VLAN60[VPN]
+
+    VLAN50 --> DebianTrixie[Debian 13 Trixie]
+    VLAN50 --> Tower[Future Tower]
