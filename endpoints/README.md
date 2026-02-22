@@ -1,33 +1,20 @@
-# Windows 7 Endpoint Overview
+# Endpoints Documentation
 
-This Windows 7 endpoint serves as a legacy system within the homelab for:
-- compatibility testing
-- VPN client testing (SoftEther/OpenVPN)
-- Wazuh agent monitoring
-- browser isolation testing
-- hardening practice
-- multi‑OS bootloader and partition testing
+This folder contains documentation for every operating system installed across all devices.
 
-Despite being a legacy OS, it has been fully hardened within the limits of the platform and is maintained as a controlled, isolated endpoint for research and documentation purposes.
+## Included OS
+- Windows 7
+- Windows 8.1
+- Windows 10 IoT Enterprise LTSC 2021
+- Windows 11 IoT Enterprise LTSC 2024 (SSD)
+- Windows 11 IoT Enterprise LTSC 2024 (HDD)
+- Debian 13 (Trixie)
 
-## Security Model
-- Real‑time AV: Microsoft Security Essentials (MSE)
-- On‑demand scanners:
-  - Kaspersky Virus Removal Tool (KVRT)
-  - ESET Online Scanner
-- Hardened firewall
-- TLS 1.2 enforced
-- SMBv1 disabled
-- NetBIOS disabled
-- Legacy protocols removed
-- Browser isolation via Supermium
-
-## Limitations
-- No WireGuard support
-- No NVMe support
-- No virtualization capability
-- Limited CPU/RAM for heavy workloads
-- Legacy OS with reduced modern security features
-
-This endpoint is maintained strictly for controlled testing and documentation.
+Each file includes:
+- hardening
+- networking
+- firewall rules
+- VPN configuration
+- known issues
+- future plans
 
