@@ -1,31 +1,36 @@
 # Virtualization Layout
 
 ## Current VMs (Laptop‑based)
-- Kali (on LTSC)
-- pfSense (on Debian)
-- Tiny AI models (Debian)
-- Temporary Wazuh server (Debian)
+
+### On Debian 13 (Trixie)
+- pfSense VM
+- Temporary Wazuh server
+- Tiny AI models (llama.cpp, GPT4All, etc.)
+- Optional Kali VM
+
+### On Windows 10 IoT LTSC 2021
+- Kali VM (lightweight)
 
 ## Limitations
 - Only 1–2 VMs at a time
-- No heavy workloads
-- No SIEM at scale
-- No monitoring stack
-- Limited CPU/RAM
+- HDD bottleneck
+- 8GB RAM limit
+- i3‑6100U CPU limits concurrency
+- No GPU acceleration
 
 ---
 
 # Future Tower VM Layout
 
 ## Planned VMs
-- Wazuh server
+- Wazuh server (migrated from Debian Trixie)
 - Prometheus
 - Grafana
 - Windows Server
 - Debian servers
 - pfSense (dedicated)
 - Docker containers
-- AI inference node (7B–70B models)
+- AI inference node (GPU‑backed)
 
 ## Planned Hardware
 - Ryzen 7600X3D
@@ -42,10 +47,12 @@
 - Fast indexing
 - Stable 24/7 uptime
 - Local AI inference
+- Debian Trixie repurposed as lightweight node instead of main hypervisor
 
 ---
 
 # Changelog
 ### 2026‑02‑21
 - Initial documentation created
+- Updated to reference Debian 13 (Trixie) as current VM host
 
