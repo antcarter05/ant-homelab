@@ -1,0 +1,74 @@
+# Debian 13 (Trixie) Hardening Guide
+
+## Overview
+Debian Trixie is your primary Linux endpoint and temporary server host.
+
+---
+
+## 1. Disable Unnecessary Services
+- avahi-daemon
+- cups
+- bluetooth (if unused)
+- rpcbind
+- nfs services
+
+---
+
+## 2. Firewall Configuration
+- nftables (recommended)
+- Block all inbound except:
+  - SSH (optional)
+  - WireGuard (optional)
+  - Wazuh server (optional)
+
+---
+
+## 3. SSH Hardening
+- Disable password authentication
+- Disable root login
+- Use key‑based auth only
+- Change SSH port (optional)
+
+---
+
+## 4. AppArmor Hardening
+- Enforce mode for all profiles
+- Add custom profiles for:
+  - browsers
+  - WireGuard
+  - Wazuh
+
+---
+
+## 5. Update Strategy
+- Weekly updates
+- Security patches daily
+- Avoid unstable repos
+
+---
+
+## 6. Network Hardening
+- Disable IPv6 (optional)
+- Disable multicast
+- Disable mDNS
+- Disable LLMNR
+- Disable SMB client
+
+---
+
+## 7. Logging
+- journald persistent logging
+- Forward logs to Wazuh
+- Rotate logs weekly
+
+---
+
+## 8. Virtualization Notes
+- Limited by HDD
+- Use lightweight VMs
+- Avoid heavy workloads
+
+---
+
+## 9. Future Plans
+- Migrate Wazuh + pfSense to tower
