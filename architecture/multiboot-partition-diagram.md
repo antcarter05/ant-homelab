@@ -1,20 +1,47 @@
 # Multi‑Boot Partition Diagram
+## HP 15-ay041wm: Legacy Multiboot Laptop
+
 
 ```mermaid
-graph TD
-    Disk[1 TB HDD]
-    EFI[EFI System Partition]
-    Win7[Windows 7]
-    Win81[Windows 8.1]
-    Win10[Windows 10 LTSC 2021]
-    Win11[Windows 11 LTSC 2024]
-    Debian[Debian 13 Trixie]
-    Swap[Swap]
+flowchart TD
+    HDD["HP 15-ay041wm - physical HDD"] --> BOOT["Boot management - GRUB2 / EFI"]
+    BOOT --> W7["Windows 7 installation"]
+    BOOT --> W81["Windows 8.1 installation"]
+    BOOT --> W10["Windows 10 IoT LTSC 2021 installation"]
+    BOOT --> W11["Windows 11 IoT LTSC 2024 installation"]
+    BOOT --> DEB["Debian 13 Trixie installation"]
+```
+## HP 15-fd1095cl: Newer Laptop
 
-    Disk --> EFI
-    Disk --> Win7
-    Disk --> Win81
-    Disk --> Win10
-    Disk --> Win11
-    Disk --> Debian
-    Disk --> Swap
+
+```mermaid
+flowchart TD
+    NEW["HP 15-fd1095cl - physical laptop"]
+    NEW --> W11["Windows 11 installation"]
+    NEW --> DEB["Debian installation"]
+    NEW --> VMHOST["Virtualization environment"]
+    VMHOST --> V7["Windows 7 VM - boots and networks"]
+    VMHOST --> V81["Windows 8.1 VM - boots and networks"]
+    VMHOST --> V10["Windows 10 VM - boots and networks"]
+```
+
+
+## HP N4100: Single-Boot SSD Laptop
+```mermaid 
+flowchart TD
+      SSD["HP N4100"]
+      BOOT-->W11["Windows 11 IoT LTSC 2024 installation"]
+
+
+
+
+## Related Documentation
+
+- [Device / OS Mapping](device-os-mapping.md)
+- [Homelab Big Picture](homelab-big-picture.md)
+- [GRUB and EFI Troubleshooting](../troubleshooting/)
+- [Virtualization](../virtualization/)
+
+
+
+   
