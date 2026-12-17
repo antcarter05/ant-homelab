@@ -1,7 +1,6 @@
 # Multi‑Boot Partition Diagram
 ## HP 15-ay041wm: Legacy Multiboot Laptop
 
-
 ```mermaid
 flowchart TD
     HDD["HP 15-ay041wm - physical HDD"] --> BOOT["Boot management - GRUB2 / EFI"]
@@ -11,6 +10,8 @@ flowchart TD
     BOOT --> W11["Windows 11 IoT LTSC 2024 installation"]
     BOOT --> DEB["Debian 13 Trixie installation"]
 ```
+
+
 ## HP 15-fd1095cl: Newer Laptop
 
 
@@ -26,11 +27,25 @@ flowchart TD
 ```
 
 
-## HP N4100: Single-Boot SSD Laptop
-```mermaid 
-<img width="3635" height="2268" alt="image" src="https://github.com/user-attachments/assets/d433392c-ea0c-46a9-bcd0-776978b9554a" />
+
+## HP Laptop 14-dq0xxx (Intel N4100): Single-Boot UEFI
 
 
+```mermaid
+flowchart TD
+    DRIVE["HP Laptop 14-dq0xxx - Kingston TY2964 SSD "]
+    BOOT["Windows Boot Manager"]
+    WIN11["Windows 11 IoT Enterprise LTSC 2024"]
+
+    UEFI --> BOOT
+    BOOT --> DRIVE
+    DRIVE --> WIN11
+```
 
 
-   
+## Related Documentation
+
+- [Device / OS Mapping](device-os-mapping.md)
+- [Homelab Big Picture](homelab-big-picture.md)
+- [GRUB and EFI Troubleshooting](../troubleshooting/)
+- [Virtualization](../virtualization/)
