@@ -14,15 +14,15 @@
 
 ### HP 15-fd1095cl: Newer Laptop and VM Host
 
-- Windows 11 installed (exact edition to record in endpoint inventory)
-- Debian installed (release to verify)
+- Windows 11 IoT Enterprise LTSC 2024
+- Debian 13 Trixie
 - Successfully booted, network-connected virtual machines preserving the older HP's Windows 7, Windows 8.1, and Windows 10 installations
 
 
 ### HP Laptop 14-dq0xxx: Intel N4100 Endpoint
 
 - Windows 11 IoT Enterprise LTSC 2024
-- Kingston TY2964 storage, identified as SSD by the system; interface/form factor not independently verified
+- Kingston TY2964 storage
 - Single-boot UEFI
 - Confirmed home-network communication and file transfers with other PCs
 
