@@ -28,19 +28,8 @@ flowchart TD
 
 ## HP N4100: Single-Boot SSD Laptop
 ```mermaid 
-flowchart TD
-      SSD["HP N4100"]
-      BOOT-->W11["Windows 11 IoT LTSC 2024 installation"]
+<img width="3635" height="2268" alt="image" src="https://github.com/user-attachments/assets/d433392c-ea0c-46a9-bcd0-776978b9554a" />
 
-
-
-
-## Related Documentation
-
-- [Device / OS Mapping](device-os-mapping.md)
-- [Homelab Big Picture](homelab-big-picture.md)
-- [GRUB and EFI Troubleshooting](../troubleshooting/)
-- [Virtualization](../virtualization/)
 
 
 
