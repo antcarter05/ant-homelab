@@ -83,4 +83,3 @@ This is a **target-state diagram**, not a representation of currently deployed s
 
 ## Status
 
-**Planning updated:** The original five metric categories and three exporter types are retained. No exporter, Prometheus server, or Grafana deployment is marked verified without a successful test.
