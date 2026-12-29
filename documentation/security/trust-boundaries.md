@@ -22,3 +22,13 @@
 - [ ] Confirm VLAN IDs, DHCP scopes, and inter-VLAN firewall rules are active on router/switch hardware.
 - [ ] Test reachability matrix (verify expected allows and expected blocks, including IoT → Admin).
 - [ ] Verify VPN peers land in the intended boundary and follow key-rotation policies.
+
+## Related Documentation
+- [Endpoint Security Model](./endpoint-security-model.md)
+- [Threat Model](./threat-model.md)
+- [Backup Strategy](./backup-strategy.md)
+- [Debian Update Runbook](../runbooks/debian-update-runbook.md)
+- [VM Migration Runbook](../runbooks/vm-migration-runbook.md)
+- [Windows 10 LTSC Update Runbook](../runbooks/windows-ltsc-update-runbook.md)
+- [WireGuard Key Rotation Runbook](../runbooks/wireguard-key-rotation-runbook.md)
+- [Documentation Index](../README.md)
