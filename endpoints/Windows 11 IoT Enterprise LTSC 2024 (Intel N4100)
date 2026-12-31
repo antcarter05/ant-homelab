@@ -1,103 +1,94 @@
-# Windows 11 IoT Enterprise LTSC 2024 (SSD Device)
+# Windows 11 IoT Enterprise LTSC 2024 Endpoint Documentation
+
+## Scope & Status
+- **Repository:** `ant-homelab` (`endpoints/Windows 11 IoT Enterprise LTSC 2024 (Intel N4100).md` — *note: currently missing `.md` extension in GitHub*)
+- **Hardware Role:** Modern secondary/edge Windows endpoint (distinct from the primary **HP 15-fd1095cl** host and legacy **HP 15-ay041wm** hardware).
+- **Verification Standard:** Clearly separates **Active / Verified** baseline details from **Planned / Target** roles (**Wazuh**, **WireGuard**, and cross-host interop with **Debian 13 Trixie**).
 
 ## Device Overview
-- Model: HP laptop (SSD device)
-- CPU: Intel N4100
-- RAM: 8GB
-- Storage: Kingston TY2964 SSD
-- OS: Windows 11 IoT Enterprise LTSC 2024
-- Boot Mode: Single‑boot (UEFI)
-- Role: Modern endpoint
+- **Model:** HP laptop (SSD device)
+- **CPU:** Intel Celeron N4100
+- **RAM:** 8GB
+- **Storage:** Kingston TY2964 SSD
+- **OS:** Windows 11 IoT Enterprise LTSC 2024
+- **Boot Mode:** Single-boot (UEFI)
+- **Role:** Modern Windows endpoint
 
 ## Role in Homelab
-- Modern Windows endpoint
-- WireGuard client
+### Active / Verified
+- Modern single-boot UEFI Windows endpoint
+- Local endpoint testing for Phone Link, Bluetooth HFP, UWP/Store core components, and WebView2 runtimes
+- Windows hardening and baseline security practice
+
+### Planned / Target Roles (Not Verified Active in Repo)
+- WireGuard client endpoint (peer to Debian 13 Trixie or future tower)
 - Wazuh agent endpoint
-- Browser isolation testing
-- Phone Link integration
-- Bluetooth HFP testing
-- UWP/Store core testing
-- WebView2 application testing
-- Interop with Debian 13 Trixie services (WireGuard, Wazuh)
+- Browser isolation testing against segmented lab services
 
----
-
-# Security Configuration
-
-## Hardening
+## Security Configuration
+### Hardening (Baseline)
 - Service minimization
-- Firewall tightened
+- Windows Defender Firewall tightened
 - SmartScreen enabled
 - Exploit Protection enabled
 - Credential Guard enabled
-- Local account lockdown
+- Local account lockdown (least privilege)
 
-## Antivirus Strategy
-- Microsoft Defender (built‑in)
+### Antivirus Strategy
+- Microsoft Defender (built-in)
 - Cloud protection enabled
-- Weekly scans
+- Weekly scheduled scans
 
-## TLS & Protocol Hardening
-- TLS 1.2/1.3 enabled
+### TLS & Protocol Hardening
+- TLS 1.2 / 1.3 enabled
 - Legacy protocols disabled
 - Weak cipher suites removed
 
----
+## Networking
+### VPN Configuration (Planned / Optional)
+- **WireGuard:** Supported (planned peer to Debian 13 Trixie or future tower; follow 90-day key rotation once deployed)
+- **SoftEther:** Optional
+- **OpenVPN:** Optional
 
-# Networking
+### DNS Filtering (Recommended / Optional)
+- Cloudflare Family (`1.1.1.3`)
+- Quad9 (`9.9.9.9`)
+- DNS over HTTPS (DoH) enabled
 
-## VPN Configuration
-- WireGuard: Supported (peer to Debian Trixie / future tower)
-- SoftEther: Optional
-- OpenVPN: Optional
-
-## DNS Filtering
-- Cloudflare Family (1.1.1.3)
-- Quad9 (9.9.9.9)
-- DoH enabled
-
----
-
-# Features
+## Features
 - Phone Link (Android integration)
 - Bluetooth HFP support
 - UWP/Store core components
 - WebView2 runtime
-- Modern TLS stack
-- Modern driver support
+- Modern TLS stack and driver support
 
----
+## Known Issues
+- **CPU Ceiling:** Intel N4100 limits heavy or concurrent workloads
+- **No Virtualization Capability:** Not suitable as a VM host for nested/heavy guests
+- **No NVMe Support:** Constrained to SATA/SSD storage interface on this hardware
 
-# Known Issues
-- Limited CPU for heavy workloads
-- No virtualization capability
-- No NVMe support on this hardware
+## Future Plans
+- Maintain as a modern UEFI endpoint for OS feature and hardening validation
+- Rename file to include `.md` extension for proper GitHub Markdown rendering
+- Expand testing and documentation once deployed:
+  - Wazuh agent enrollment and monitoring verification
+  - WireGuard client testing and firewall rule refinement
+  - Browser isolation testing
+  - Performance benchmarks
+  - Screenshots and troubleshooting logs stored in OneNote
+  - Documented update, driver, browser, and network behavior
 
----
+## Related Documentation
+- [Debian 13 (Trixie) Endpoint](./Debian%20Linux.md)
+- [Windows 10 IoT Enterprise LTSC 2021 Endpoint](./Windows%2010%20IoT%20LTSC%202021.md)
 
-# Future Plans
-- Continue as modern endpoint
-- Wazuh agent monitoring
-- WireGuard client testing
-- Browser isolation testing
+## Changelog
+### 2026-12-31
+- Added **Scope & Status** to distinguish this SSD endpoint from the **HP 15-fd1095cl** primary host and legacy **HP 15-ay041wm**.
+- Separated verified baseline features from planned roles (**Wazuh**, **WireGuard**, and **Debian 13 Trixie** interop).
+- Flagged missing `.md` filename extension for proper GitHub rendering.
+- Removed duplicate bullets under **Future Plans** and added section-relative **Related Documentation**.
 
-## Expanded Future Plans
-- Continue Wazuh agent monitoring
-- Continue WireGuard client testing
-- Improve firewall rules
-- Add more detailed hardening
-- Add performance benchmarks
-- Add screenshots to OneNote
-- Add troubleshooting logs to OneNote
-- Document update behavior
-- Document driver behavior
-- Document browser behavior
-- Document network behavior
-
-
----
-
-# Changelog
-### 2026‑02‑21
-- Initial documentation created
-- Updated to reference Debian 13 (Trixie) as backend peer
+### 2026-02-21
+- Initial documentation created.
+- Updated to reference Debian 13 (Trixie) as backend peer.
