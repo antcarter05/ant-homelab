@@ -1,7 +1,7 @@
 # Windows 11 IoT Enterprise LTSC 2024 Endpoint Documentation
 
 ## Scope & Status
-- **Repository:** `ant-homelab` (`endpoints/Windows 11 IoT Enterprise LTSC 2024 (Intel N4100).md` — *note: currently missing `.md` extension in GitHub*)
+- **Repository:** `ant-homelab` (`endpoints/Windows 11 IoT Enterprise LTSC 2024 (Intel N4100))
 - **Hardware Role:** Modern secondary/edge Windows endpoint (distinct from the primary **HP 15-fd1095cl** host and legacy **HP 15-ay041wm** hardware).
 - **Verification Standard:** Clearly separates **Active / Verified** baseline details from **Planned / Target** roles (**Wazuh**, **WireGuard**, and cross-host interop with **Debian 13 Trixie**).
 
