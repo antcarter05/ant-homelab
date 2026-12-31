@@ -1,94 +1,88 @@
-# Windows 10 IoT Enterprise LTSC 2021 (HDD Device)
+# Windows 10 IoT Enterprise LTSC 2021 Endpoint Documentation
 
-## Device Overview
-- Model: HP 15‑ay041wm (HDD device)
-- CPU: Intel i3‑6100U
-- RAM: 8GB DDR3
-- Storage: SATA HDD + SATA SSD (dual‑drive)
-- OS: Windows 10 IoT Enterprise LTSC 2021
-- Boot Mode: Multi‑boot (GRUB2)
-- Role: Stable Windows endpoint
+## Scope & Status
+- **Repository:** `ant-homelab` (`endpoints/Windows 10 IoT LTSC 2021.md` — *note: currently missing `.md` extension in GitHub*)
+- **Hardware & Migration Status:** Originally deployed on the legacy **HP 15-ay041wm** (HDD-constrained dual-drive multi-boot setup with Debian 13 Trixie). **Verified VM Migration:** This Windows 10 LTSC environment has been migrated via **Disk2VHD** to the primary **HP 15-fd1095cl** host.
+- **Verification Standard:** Clearly separates **Active / Verified** baseline details from **Planned / Target** roles (**Wazuh**, **WireGuard**, and lightweight **Kali VM** testing).
+
+## Device Overview (Origin Hardware)
+- **Model:** HP 15-ay041wm (Legacy / HDD-constrained device)
+- **CPU:** Intel Core i3-6100U
+- **RAM:** 8GB DDR3
+- **Storage:** SATA HDD + SATA SSD (dual-drive)
+- **OS:** Windows 10 IoT Enterprise LTSC 2021
+- **Boot Mode:** Multi-boot (GRUB2 alongside Debian 13 Trixie)
+- **Current Host (Virtualized):** Migrated via Disk2VHD to **HP 15-fd1095cl**
 
 ## Role in Homelab
-- Stable Windows endpoint for HDD
-- WireGuard client
+### Active / Verified
+- Stable long-term Windows lab endpoint (both on legacy HDD hardware and as a migrated Disk2VHD VM on the HP 15-fd1095cl)
+- Windows hardening and baseline security practice
+- Bootloader and partition mapping reference alongside Debian 13 (Trixie)
+
+### Planned / Target Roles (Not Verified Active in Repo)
+- WireGuard client endpoint
 - Wazuh agent endpoint
-- Kali VM host (lightweight)
-- Hardening practice
-- Bootloader + partition mapping with Debian 13 Trixie
+- Lightweight Kali VM host (if run bare-metal on legacy hardware)
 
----
-
-# Security Configuration
-
-## Hardening
+## Security Configuration
+### Hardening (Baseline)
 - Service minimization
-- Firewall tightened
-- Telemetry disabled
+- Windows Defender Firewall tightened
+- Telemetry disabled / minimized
 - SmartScreen enabled
-- Local account lockdown
+- Local account lockdown (least privilege)
 
-## Antivirus Strategy
+### Antivirus Strategy
 - Microsoft Defender
 - Cloud protection enabled
-- Weekly scans
+- Weekly scheduled scans
 
-## TLS & Protocol Hardening
-- TLS 1.2/1.3 enabled
-- Legacy protocols disabled
+### TLS & Protocol Hardening
+- TLS 1.2 / 1.3 enabled
+- Legacy protocols (SSL, TLS 1.0/1.1) disabled
 
----
+## Networking
+### VPN Configuration (Planned / Optional)
+- **WireGuard:** Supported (planned; follow 90-day key rotation once deployed)
+- **SoftEther:** Optional
+- **OpenVPN:** Optional
 
-# Networking
+### DNS Filtering (Recommended / Optional)
+- Cloudflare Family (`1.1.1.3`)
+- Quad9 (`9.9.9.9`)
+- DNS over HTTPS (DoH) enabled
 
-## VPN Configuration
-- WireGuard: Supported
-- SoftEther: Optional
-- OpenVPN: Optional
+## Virtualization
+- **Current State:** Runs as a migrated **Disk2VHD** guest on the **HP 15-fd1095cl** host.
+- **Legacy Bare-Metal Constraint:** Running a lightweight Kali VM directly on the HP 15-ay041wm is heavily constrained by HDD I/O and 8GB RAM.
 
-## DNS Filtering
-- Cloudflare Family (1.1.1.3)
-- Quad9 (9.9.9.9)
-- DoH enabled
+## Known Issues
+- **HDD Bottleneck:** Slow boot, patching, and disk I/O on the legacy HP 15-ay041wm
+- **CPU Ceiling:** Intel i3-6100U limits heavy or concurrent workloads
+- **No NVMe Support:** Legacy SATA interface only
 
----
+## Future Plans
+- Maintain as the primary supported Windows LTSC lab endpoint on the **HP 15-fd1095cl** (while preserving legacy HP 15-ay041wm boot references)
+- Rename file to include `.md` extension for proper GitHub Markdown rendering
+- Expand testing and documentation once deployed:
+  - Wazuh agent enrollment and monitoring verification
+  - WireGuard client testing and firewall rule refinement
+  - Kali VM testing (preferring the HP 15-fd1095cl host where resources allow)
+  - Performance benchmarks (bare-metal HDD vs. migrated VM)
+  - Screenshots and troubleshooting logs stored in OneNote
+  - Documented update, driver, browser, and network behavior
 
-# Virtualization
-- Kali VM (lightweight)
-- Limited by HDD performance and 8GB RAM
+## Related Documentation
+- [Debian 13 (Trixie) Endpoint](./Debian%20Linux.md)
 
----
+## Changelog
+### 2026-12-31
+- Added **Scope & Status** documenting the verified **Disk2VHD** migration from the legacy **HP 15-ay041wm** to the **HP 15-fd1095cl** host.
+- Separated verified baseline configurations from planned roles (**Wazuh**, **WireGuard**, **Kali VM**).
+- Flagged missing `.md` filename extension for proper GitHub rendering.
+- Removed duplicate bullets under **Future Plans** and added section-relative **Related Documentation**.
 
-# Known Issues
-- HDD bottleneck
-- Limited CPU for heavy workloads
-- No NVMe support
-
----
-
-# Future Plans
-- Continue as stable HDD endpoint
-- Wazuh agent monitoring
-- WireGuard client testing
-- Kali VM testing
-
-## Expanded Future Plans
-- Continue Wazuh agent monitoring
-- Continue WireGuard client testing
-- Improve firewall rules
-- Add more detailed hardening
-- Add performance benchmarks
-- Add screenshots to OneNote
-- Add troubleshooting logs to OneNote
-- Document update behavior
-- Document driver behavior
-- Document browser behavior
-- Document network behavior
-
-
----
-
-# Changelog
-### 2026‑02‑21
-- Initial documentation created
-- Updated to reference Debian 13 (Trixie) in multi‑boot context
+### 2026-02-21
+- Initial documentation created.
+- Updated to reference Debian 13 (Trixie) in multi-boot context.
